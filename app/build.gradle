@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Optional release signing from environment (set as GitHub Actions secrets).
+// Without them, the release APK is signed with the build machine's debug key.
+def ksFile = System.getenv('SIGNING_KEYSTORE_PATH')
+def hasReleaseKey = ksFile != null && file(ksFile).exists()
+
+android {
+    namespace 'com.motioncues.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.motioncues.app'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('SIGNING_STORE_PASSWORD')
+                keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                keyPassword System.getenv('SIGNING_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}

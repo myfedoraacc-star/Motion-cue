@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#FF0F2A3A</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FF4FC3F7</item>
+        <item name="android:colorPrimary">#FF101418</item>
+        <item name="android:colorPrimaryDark">#FF101418</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>
