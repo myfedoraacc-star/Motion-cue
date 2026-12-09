@@ -80,8 +80,8 @@ public final class MotionMath {
      */
     public static void toOffset(float forward, float right, float yaw, float gain,
                                 boolean useGyro, boolean invert, float[] out) {
-        final float accelRef = 3.0f;  // m/s^2 that produces ~full travel at 100% sensitivity
-        final float yawRef = 0.6f;    // rad/s that produces ~full travel at 100% sensitivity
+        final float accelRef = 2.0f;  // m/s^2 that produces ~full travel at 100% sensitivity
+        final float yawRef = 0.45f;   // rad/s that produces ~full travel at 100% sensitivity
         float x = -right / accelRef;
         if (useGyro) x += yaw / yawRef;
         float y = forward / accelRef;

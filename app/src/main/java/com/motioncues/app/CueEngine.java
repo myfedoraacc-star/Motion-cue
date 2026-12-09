@@ -27,7 +27,7 @@ public final class CueEngine implements SensorEventListener {
     private long lastSampleNs;
 
     private volatile int rotation;
-    private float filterTimeConst = 0.25f; // seconds
+    private float filterTimeConst = 0.1f; // seconds
     private boolean demo;
     private long demoStartMs;
 
@@ -60,9 +60,9 @@ public final class CueEngine implements SensorEventListener {
 
     public void setRotation(int r) { rotation = r; }
 
-    /** smoothness 0..100 -> filter time constant 0.05 .. 0.8 s */
+    /** smoothness 0..100 -> filter time constant 0.02 .. 0.30 s (default 30% ~ 0.1 s) */
     public void setSmoothness(int smoothness) {
-        filterTimeConst = 0.05f + 0.75f * (smoothness / 100f);
+        filterTimeConst = 0.02f + 0.28f * (smoothness / 100f);
     }
 
     public void setDemo(boolean on) {

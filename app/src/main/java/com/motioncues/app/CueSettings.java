@@ -56,7 +56,7 @@ public final class CueSettings {
     public int opacity = 70;         // 10..100 %
     public int sensitivity = 100;    // 10..300 %
     public int maxTravelDp = 48;     // 10..120
-    public int smoothness = 50;      // 0..100
+    public int smoothness = 30;      // 0..100
     public boolean useGyro = true;
     public boolean invert = false;
     public boolean autoHide = false;

@@ -167,11 +167,16 @@ public class CueView extends View implements SharedPreferences.OnSharedPreferenc
         float tx = norm[0] * travel, ty = norm[1] * travel;
 
         // Critically damped spring toward the target: smooth, no overshoot wobble.
-        float omega = 16f - 11f * (s.smoothness / 100f);
-        float ax = omega * omega * (tx - offX) - 2f * omega * velX;
-        float ay = omega * omega * (ty - offY) - 2f * omega * velY;
-        velX += ax * dt; velY += ay * dt;
-        offX += velX * dt; offY += velY * dt;
+        // Spring speed: ~35 rad/s (snappy, ~30 ms) at 0% smoothness, ~12 rad/s at 100%.
+        float omega = 35f - 23f * (s.smoothness / 100f);
+        // Exact critically damped step: stable at any frame rate, never overshoots.
+        float decay = (float) Math.exp(-omega * dt);
+        float xx = offX - tx, tmpX = (velX + omega * xx) * dt;
+        velX = (velX - omega * tmpX) * decay;
+        offX = tx + (xx + tmpX) * decay;
+        float yy = offY - ty, tmpY = (velY + omega * yy) * dt;
+        velY = (velY - omega * tmpY) * decay;
+        offY = ty + (yy + tmpY) * decay;
 
         // Auto-hide when the vehicle is steady.
         float targetVis = 1f;
